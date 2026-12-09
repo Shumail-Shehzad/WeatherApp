@@ -42,14 +42,19 @@ class ViewController: UIViewController {
         cityLabel.numberOfLines = 0
 
         temperatureLabel.text = "--°C"
+
         conditionLabel.text = "--"
+        conditionLabel.textColor = .secondaryLabel
+
         feelsLikeLabel.text = "Feels Like: --"
         humidityLabel.text = "Humidity: --"
         windSpeedLabel.text = "Wind Speed: --"
 
         weatherImageView.image = UIImage(
             systemName: "cloud.sun"
-        )
+        )?.withRenderingMode(.alwaysTemplate)
+
+        weatherImageView.tintColor = .systemYellow
     }
 
     // MARK: - Loading State
@@ -148,7 +153,9 @@ class ViewController: UIViewController {
 
         weatherImageView.image = UIImage(
             systemName: condition.icon
-        )
+        )?.withRenderingMode(.alwaysTemplate)
+
+        weatherImageView.tintColor = condition.color
     }
 
     // MARK: - Weather Conditions
@@ -156,63 +163,114 @@ class ViewController: UIViewController {
     private func getWeatherCondition(
         code: Int,
         isDay: Int
-    ) -> (title: String, icon: String) {
+    ) -> (title: String, icon: String, color: UIColor) {
 
         switch code {
 
         case 0:
             return (
                 "Clear Sky",
-                isDay == 1 ? "sun.max.fill" : "moon.stars.fill"
+                isDay == 1 ? "sun.max.fill" : "moon.stars.fill",
+                isDay == 1 ? .systemYellow : .systemIndigo
             )
 
         case 1:
             return (
                 "Mainly Clear",
-                isDay == 1 ? "sun.max.fill" : "moon.fill"
+                isDay == 1 ? "sun.max.fill" : "moon.fill",
+                isDay == 1 ? .systemYellow : .systemIndigo
             )
 
         case 2:
             return (
                 "Partly Cloudy",
-                isDay == 1 ? "cloud.sun.fill" : "cloud.moon.fill"
+                isDay == 1 ? "cloud.sun.fill" : "cloud.moon.fill",
+                isDay == 1 ? .systemYellow : .systemIndigo
             )
 
         case 3:
-            return ("Overcast", "cloud.fill")
+            return (
+                "Overcast",
+                "cloud.fill",
+                .systemGray
+            )
 
         case 45, 48:
-            return ("Fog", "cloud.fog.fill")
+            return (
+                "Fog",
+                "cloud.fog.fill",
+                .systemGray
+            )
 
         case 51, 53, 55:
-            return ("Drizzle", "cloud.drizzle.fill")
+            return (
+                "Drizzle",
+                "cloud.drizzle.fill",
+                .systemBlue
+            )
 
         case 56, 57:
-            return ("Freezing Drizzle", "cloud.sleet.fill")
+            return (
+                "Freezing Drizzle",
+                "cloud.sleet.fill",
+                .systemCyan
+            )
 
         case 61, 63, 65:
-            return ("Rain", "cloud.rain.fill")
+            return (
+                "Rain",
+                "cloud.rain.fill",
+                .systemBlue
+            )
 
         case 66, 67:
-            return ("Freezing Rain", "cloud.sleet.fill")
+            return (
+                "Freezing Rain",
+                "cloud.sleet.fill",
+                .systemCyan
+            )
 
         case 71, 73, 75, 77:
-            return ("Snow", "cloud.snow.fill")
+            return (
+                "Snow",
+                "cloud.snow.fill",
+                .systemCyan
+            )
 
         case 80, 81, 82:
-            return ("Rain Showers", "cloud.heavyrain.fill")
+            return (
+                "Rain Showers",
+                "cloud.heavyrain.fill",
+                .systemBlue
+            )
 
         case 85, 86:
-            return ("Snow Showers", "cloud.snow.fill")
+            return (
+                "Snow Showers",
+                "cloud.snow.fill",
+                .systemCyan
+            )
 
         case 95:
-            return ("Thunderstorm", "cloud.bolt.rain.fill")
+            return (
+                "Thunderstorm",
+                "cloud.bolt.rain.fill",
+                .systemOrange
+            )
 
         case 96, 99:
-            return ("Thunderstorm with Hail", "cloud.hail.fill")
+            return (
+                "Thunderstorm with Hail",
+                "cloud.hail.fill",
+                .systemOrange
+            )
 
         default:
-            return ("Unknown Weather", "questionmark.circle")
+            return (
+                "Unknown Weather",
+                "questionmark.circle",
+                .systemGray
+            )
         }
     }
 
